@@ -46,6 +46,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -70,11 +71,12 @@ fun ProductDetailsScreen(viewModel: ProductDetailsViewModel, onBack: () -> Unit)
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     val context = LocalContext.current
+    val resources = LocalResources.current
 
     ObserveEvents(viewModel.events) { event ->
         when (event) {
             is ProductDetailsEvent.AddedToBasket -> snackbar.showSnackbar(
-                context.getString(R.string.added_many, event.quantity, event.productName),
+                resources.getString(R.string.added_many, event.quantity, event.productName),
             )
         }
     }

@@ -78,6 +78,7 @@ private val Tints = listOf(
     Color(0xFFFBD5CF),
     Color(0xFFD6E6F2),
     Color(0xFFE8DCF3),
+    Color(0xFFCFEAE4),
 )
 
 @Composable
