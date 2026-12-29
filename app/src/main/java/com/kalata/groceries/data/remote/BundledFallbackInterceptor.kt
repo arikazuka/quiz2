@@ -1,6 +1,5 @@
-package com.kalata.groceries.di
+package com.kalata.groceries.data.remote
 
-import android.content.res.AssetManager
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -10,19 +9,35 @@ import kotlinx.serialization.json.jsonPrimitive
 import okhttp3.Interceptor
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.Protocol
+import okhttp3.Request
 import okhttp3.Response
 import okhttp3.ResponseBody.Companion.toResponseBody
 
-/** Answers `GET /products` and `GET /products/{id}` the way the Beeceptor endpoint does. */
-internal class LocalMockInterceptor(private val assets: AssetManager) : Interceptor {
+/**
+ * Answers from the bundled `products.json` when Beeceptor cannot: no endpoint is configured, the
+ * free daily limit is used up (429), or the endpoint has expired and no longer returns JSON.
+ *
+ * Being offline is not covered up: that still reaches the screen as an error with a retry button.
+ */
+class BundledFallbackInterceptor(
+    private val hasEndpoint: Boolean,
+    readBundledJson: () -> String,
+) : Interceptor {
 
-    private val products: JsonArray by lazy {
-        val json = assets.open("products.json").bufferedReader().use { it.readText() }
-        Json.parseToJsonElement(json).jsonArray
-    }
+    private val products: JsonArray by lazy { Json.parseToJsonElement(readBundledJson()).jsonArray }
 
     override fun intercept(chain: Interceptor.Chain): Response {
-        val path = chain.request().url.pathSegments
+        val request = chain.request()
+        if (!hasEndpoint) return bundledResponse(request)
+
+        val response = chain.proceed(request)
+        if (response.isSuccessful && response.body.contentType()?.subtype == "json") return response
+        response.close()
+        return bundledResponse(request)
+    }
+
+    private fun bundledResponse(request: Request): Response {
+        val path = request.url.pathSegments
         val body: JsonElement? = when {
             path == listOf("products") -> products
             path.size == 2 && path[0] == "products" -> products.find {
@@ -31,7 +46,7 @@ internal class LocalMockInterceptor(private val assets: AssetManager) : Intercep
             else -> null
         }
         return Response.Builder()
-            .request(chain.request())
+            .request(request)
             .protocol(Protocol.HTTP_1_1)
             .code(if (body != null) 200 else 404)
             .message(if (body != null) "OK" else "Not Found")

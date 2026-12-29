@@ -273,6 +273,7 @@ private fun ProductCard(product: Product, onClick: () -> Unit, onAdd: () -> Unit
                 model = product.imageUrl,
                 contentDescription = null,
                 modifier = Modifier.size(92.dp),
+                error = painterResource(R.drawable.ic_picture_missing),
             )
         }
         Column(Modifier.padding(start = 14.dp, end = 10.dp, top = 12.dp, bottom = 10.dp)) {

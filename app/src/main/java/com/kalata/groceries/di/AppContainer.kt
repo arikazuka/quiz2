@@ -1,7 +1,7 @@
 package com.kalata.groceries.di
 
 import android.content.Context
-import com.kalata.groceries.BuildConfig
+import com.kalata.groceries.data.remote.BundledFallbackInterceptor
 import com.kalata.groceries.data.remote.ProductApi
 import com.kalata.groceries.data.repository.BasketRepository
 import com.kalata.groceries.data.repository.ProductRepository
@@ -14,18 +14,23 @@ import retrofit2.Retrofit
 import retrofit2.converter.kotlinx.serialization.asConverterFactory
 
 /** Hand-written dependency container; one instance lives as long as the application. */
-class AppContainer(context: Context) {
+class AppContainer(context: Context, baseUrl: String) {
 
     private val json = Json { ignoreUnknownKeys = true }
 
     private val okHttpClient = OkHttpClient.Builder()
         .connectTimeout(15, TimeUnit.SECONDS)
         .readTimeout(15, TimeUnit.SECONDS)
-        .apply { debugInterceptors(context.applicationContext).forEach(::addInterceptor) }
+        .apply { debugInterceptors().forEach(::addInterceptor) }
+        .addInterceptor(
+            BundledFallbackInterceptor(hasEndpoint = baseUrl.isNotEmpty()) {
+                context.assets.open("products.json").bufferedReader().use { it.readText() }
+            },
+        )
         .build()
 
     private val retrofit = Retrofit.Builder()
-        .baseUrl(BuildConfig.BASE_URL.ifEmpty { PLACEHOLDER_URL })
+        .baseUrl(baseUrl.ifEmpty { PLACEHOLDER_URL })
         .client(okHttpClient)
         .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
         .build()

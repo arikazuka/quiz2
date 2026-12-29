@@ -3,6 +3,6 @@ package com.kalata.groceries
 import android.app.Application
 import com.kalata.groceries.di.AppContainer
 
-class KalataApplication : Application() {
-    val container: AppContainer by lazy { AppContainer(this) }
+open class KalataApplication : Application() {
+    open val container: AppContainer by lazy { AppContainer(this, BuildConfig.BASE_URL) }
 }

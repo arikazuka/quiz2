@@ -184,6 +184,7 @@ private fun ProductPicture(product: Product) {
             model = product.imageUrl,
             contentDescription = product.name,
             modifier = Modifier.size(210.dp),
+            error = painterResource(R.drawable.ic_picture_missing),
         )
     }
 }

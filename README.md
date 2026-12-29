@@ -34,19 +34,15 @@ UI დაწერილია Jetpack Compose-ით.
 - `GET /products`: პროდუქტების სია
 - `GET /products/{id}`: ერთი პროდუქტი
 
-პასუხები აღწერილია ფაილში [`mock/products.json`](mock/products.json).
+Endpoint: <https://cabe8f1fbb0670fee510.free.beeceptor.com/products>. მისი მისამართი წერია `gradle.properties`-ში (`kalata.baseUrl`), მონაცემები კი ფაილში [`mock/products.json`](mock/products.json).
 
-სანამ Beeceptor-ის მისამართი მითითებული არ არის, debug ვერსია პასუხებს ამავე ფაილიდან კითხულობს. Beeceptor-ზე გადასართავად:
+უფასო endpoint-ს დღეში 50 მოთხოვნის ლიმიტი აქვს და რეგისტრაციის გარეშე 30 დღეში იშლება. ასეთ დროს აპი არ ჩერდება: `BundledFallbackInterceptor` იმავე JSON-ს აპში ჩადებული ფაილიდან აბრუნებს. თუ ინტერნეტი საერთოდ არ არის, ეკრანზე ჩანს შეცდომა და ღილაკი „Try again“.
+
+ახალი endpoint-ის შესაქმნელად:
 
 1. შექმენით CRUD route მისამართით `/products` გვერდზე <https://beeceptor.com/crud-api/>.
 2. `mock/products.json`-ის თითოეული ობიექტი გააგზავნეთ `POST /products` მოთხოვნით.
-3. ჩაწერეთ endpoint-ის მისამართი `gradle.properties`-ში, ბოლოში `/`-ით:
-
-```properties
-kalata.baseUrl=https://my-endpoint.free.beeceptor.com/
-```
-
-უფასო გეგმას დღეში 50 მოთხოვნის ლიმიტი აქვს.
+3. ახალი მისამართი ჩაწერეთ `gradle.properties`-ში.
 
 ## ლიცენზიები
 

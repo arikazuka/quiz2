@@ -6,16 +6,23 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import com.kalata.groceries.KalataApplication
 import com.kalata.groceries.MainActivity
+import com.kalata.groceries.di.AppContainer
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
+/** Never calls Beeceptor, so test runs do not use up its daily limit. */
+class OfflineKalataApplication : KalataApplication() {
+    override val container by lazy { AppContainer(this, baseUrl = "") }
+}
+
 /** Drives the real activity from the list to the details and back, on the bundled mock JSON. */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [35], qualifiers = "w393dp-h852dp-xhdpi")
+@Config(application = OfflineKalataApplication::class, sdk = [35], qualifiers = "w393dp-h852dp-xhdpi")
 class NavigationTest {
 
     @get:Rule

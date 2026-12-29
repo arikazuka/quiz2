@@ -19,6 +19,7 @@ android {
         versionName = "1.0"
 
         val baseUrl = providers.gradleProperty("kalata.baseUrl").getOrElse("").trim()
+            .let { if (it.isEmpty() || it.endsWith("/")) it else "$it/" } // Retrofit requires the slash
         buildConfigField("String", "BASE_URL", "\"$baseUrl\"")
     }
 
@@ -28,8 +29,8 @@ android {
         }
     }
 
-    // The same JSON that is imported into Beeceptor doubles as the offline mock in debug builds.
-    sourceSets["debug"].assets.srcDir(rootProject.file("mock"))
+    // The JSON published on Beeceptor is also bundled, see BundledFallbackInterceptor.
+    sourceSets["main"].assets.srcDir(rootProject.file("mock"))
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -66,7 +67,7 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
 
     implementation(libs.okhttp)
-    implementation(libs.okhttp.logging)
+    debugImplementation(libs.okhttp.logging)
     implementation(libs.retrofit)
     implementation(libs.retrofit.serialization)
     implementation(libs.kotlinx.serialization.json)
