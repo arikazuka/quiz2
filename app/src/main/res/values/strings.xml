@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Kalata</string>
+
+    <string name="list_title">Fill your basket</string>
+    <string name="list_subtitle">Fresh picks for this week</string>
+    <string name="search_hint">Search products</string>
+    <string name="search_clear">Clear search</string>
+    <string name="category_all">All</string>
+    <string name="add_product">Add %1$s to basket</string>
+    <string name="added_one">%1$s is in your basket</string>
+    <string name="list_empty">Nothing matches. Try another word or category.</string>
+    <plurals name="basket_count">
+        <item quantity="one">%1$d item in basket</item>
+        <item quantity="other">%1$d items in basket</item>
+    </plurals>
+
+    <string name="back">Back</string>
+    <string name="share">Share</string>
+    <string name="share_text">%1$s (%2$s) for %3$s</string>
+    <string name="favorite_add">Add to favourites</string>
+    <string name="favorite_remove">Remove from favourites</string>
+    <string name="quantity_decrease">Decrease quantity</string>
+    <string name="quantity_increase">Increase quantity</string>
+    <string name="details_about">About this product</string>
+    <string name="details_expand">Show description</string>
+    <string name="details_collapse">Hide description</string>
+    <string name="details_nutrition">Nutrition per %1$s</string>
+    <string name="nutrition_calories">kcal</string>
+    <string name="nutrition_protein">Protein</string>
+    <string name="nutrition_carbs">Carbs</string>
+    <string name="nutrition_fat">Fat</string>
+    <string name="grams">%1$s g</string>
+    <string name="total">Total</string>
+    <string name="add_to_basket">Add to basket</string>
+    <string name="added_many">%1$d × %2$s added to your basket</string>
+
+    <string name="error_network">Can\'t reach the store. Check your connection and try again.</string>
+    <string name="error_server">The store sent an unexpected answer. Try again in a moment.</string>
+    <string name="retry">Try again</string>
+</resources>
